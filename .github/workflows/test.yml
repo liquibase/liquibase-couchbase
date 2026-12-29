@@ -23,6 +23,7 @@ jobs:
             java: "[ 17 ]"
             javaBuildVersion: "17"
             os: '[ "ubuntu-latest" ]'
+            skipSonar: true
 
     dependabot:
         needs: build-test
