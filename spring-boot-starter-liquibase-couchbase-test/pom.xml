@@ -7,11 +7,10 @@
     <parent>
         <groupId>org.liquibase.ext</groupId>
         <artifactId>liquibase-couchbase-parent</artifactId>
-        <version>0.1.0-SNAPSHOT</version>
+        <version>0.1.3-SNAPSHOT</version>
     </parent>
 
     <artifactId>spring-boot-starter-liquibase-couchbase-test</artifactId>
-    <version>${build.version}</version>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -44,7 +43,7 @@
         <dependency>
             <groupId>org.liquibase.ext</groupId>
             <artifactId>spring-boot-starter-liquibase-couchbase</artifactId>
-            <version>${build.version}</version>
+            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>com.couchbase.client</groupId>

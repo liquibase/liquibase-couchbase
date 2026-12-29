@@ -10,3 +10,5 @@ jobs:
     create-release:
         uses: liquibase/build-logic/.github/workflows/create-release.yml@main
         secrets: inherit
+        with:
+            sonar: false

@@ -1,8 +1,4 @@
-# Use an official Java runtime as the base image
-FROM openjdk:8-jdk
-
-# Build the application using Maven
-RUN apt-get update && \
-    apt-get install -y maven
+# Java 8 with Maven: the system tests run Maven inside this container
+FROM maven:3.9-eclipse-temurin-8
 
 CMD ["mvn", "-version"]
