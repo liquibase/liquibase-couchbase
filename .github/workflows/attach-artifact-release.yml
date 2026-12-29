@@ -4,6 +4,8 @@ on:
     pull_request:
         types:
             - closed
+    # Rebuilds the draft's assets from main when no merged PR run will.
+    workflow_dispatch:
 
 permissions:
     contents: write
