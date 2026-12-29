@@ -14,10 +14,13 @@ import org.testcontainers.couchbase.CouchbaseService;
 import org.testcontainers.utility.DockerImageName;
 import org.testcontainers.utility.MountableFile;
 
+import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Stream;
 
 import static java.lang.String.format;
 
@@ -31,8 +34,7 @@ public class TestContainerInitializer {
     private static final String LIQUIBASE_COUCHBASE_PROJECT_BASE_DIR = "/liquibase-couchbase-extension";
     private static final String LIQUIBASE_CONTAINER_COUCHBASE_PROPERTIES_PATH = "/liquibase/liquibase-couchbase.properties";
     private static final String LIQUIBASE_CONTAINER_PROPERTIES_PATH = "/liquibase/liquibase.properties";
-    private static final String LIQUIBASE_COUCHBASE_PROJECT_RELATIVE_PATH = "liquibase-couchbase/target/liquibase-couchbase-0.1" +
-            ".0-SNAPSHOT.jar";
+    private static final String LIQUIBASE_COUCHBASE_TARGET_RELATIVE_PATH = "liquibase-couchbase/target";
     private static final String LIQUIBASE_COUCHBASE_PROPERTIES_FILE = "liquibase-couchbase.properties";
     private static final String LIQUIBASE_PROPERTIES_FILE = "liquibase.properties";
     private static final String LIQUIBASE_UPDATE_COMMAND_TEMPLATE = "--logLevel=debug --changeLogFile=changelog-exec.xml --url=%s " +
@@ -99,13 +101,22 @@ public class TestContainerInitializer {
         }
     }
 
+    private static boolean isShadeJar(Path file) {
+        String name = file.getFileName().toString();
+        return name.startsWith("liquibase-couchbase-") && name.endsWith(".jar")
+                && !name.endsWith("-sources.jar") && !name.endsWith("-javadoc.jar");
+    }
+
     public static Path getPathOfLiquibaseCouchbaseParentProject() {
         return Paths.get(TEST_PROJECT_ABSOLUTE_PATH).getParent();
     }
 
+    @SneakyThrows
     public static Path getPathOfShadeJar() {
-        Path basePathObj = Paths.get(TEST_PROJECT_ABSOLUTE_PATH);
-        return basePathObj.resolveSibling(LIQUIBASE_COUCHBASE_PROJECT_RELATIVE_PATH);
+        Path targetDir = Paths.get(TEST_PROJECT_ABSOLUTE_PATH).resolveSibling(LIQUIBASE_COUCHBASE_TARGET_RELATIVE_PATH);
+        try (Stream<Path> files = Files.list(targetDir)) {
+            return files.filter(TestContainerInitializer::isShadeJar).findFirst().orElseThrow(() -> new NoSuchFileException(targetDir.toString()));
+        }
     }
 
 }

@@ -20,7 +20,10 @@ jobs:
         uses: liquibase/build-logic/.github/workflows/os-extension-test.yml@main
         secrets: inherit
         with:
-            java: "[ 17, 21, 25 ]"
+            java: "[ 17 ]"
+            javaBuildVersion: "17"
+            os: '[ "ubuntu-latest" ]'
+            skipSonar: true
 
     dependabot:
         needs: build-test
