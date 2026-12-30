@@ -19,3 +19,4 @@ jobs:
         secrets: inherit
         with:
             javaBuildVersion: "17"
+            artifactPath: liquibase-couchbase
